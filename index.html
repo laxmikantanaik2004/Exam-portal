@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Exam Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>College Exam Portal</h1>
+                    <p>Sign in to access your dashboard</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" placeholder="Enter your student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                <div class="demo-info">
+                    <p><i class="fas fa-info-circle"></i> Demo credentials: Any Student ID and Name</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Exam Portal</span>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="btn-icon" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="nav-menu">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-section="timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Exam Timetable</span>
+                </button>
+                <button class="nav-btn" data-section="notices">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Notices</span>
+                </button>
+                <button class="nav-btn" data-section="quiz">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Practice Quiz</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-home"></i> Dashboard</h2>
+                    <p>Welcome back to your exam portal</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card welcome-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-graduate"></i> Welcome</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="student-info">
+                                <p><strong>Student Name:</strong> <span id="dashboardStudentName">-</span></p>
+                                <p><strong>Student ID:</strong> <span id="dashboardStudentId">-</span></p>
+                                <p><strong>Last Login:</strong> <span id="lastLogin">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-number">5</span>
+                                    <span class="stat-label">Upcoming Exams</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">3</span>
+                                    <span class="stat-label">New Notices</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Quiz Attempts</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">85%</span>
+                                    <span class="stat-label">Avg. Score</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card upcoming-exams">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clock"></i> Upcoming Exams</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="exam-list">
+                                <div class="exam-item">
+                                    <div class="exam-subject">Mathematics</div>
+                                    <div class="exam-date">Dec 15, 2025</div>
+                                </div>
+                                <div class="exam-item">
+                                    <div class="exam-subject">Physics</div>
+                                    <div class="exam-date">Dec 18, 2025</div>
+                                </div>
+                                <div class="exam-item">
+                                    <div class="exam-subject">Chemistry</div>
+                                    <div class="exam-date">Dec 22, 2025</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timetable Section -->
+            <section id="timetable" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Exam Timetable</h2>
+                    <p>Your examination schedule</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="timetable-container">
+                            <table class="timetable">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Duration</th>
+                                        <th>Room</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Mathematics</td>
+                                        <td>Dec 15, 2025</td>
+                                        <td>09:00 AM</td>
+                                        <td>3 hours</td>
+                                        <td>Room A-101</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Physics</td>
+                                        <td>Dec 18, 2025</td>
+                                        <td>02:00 PM</td>
+                                        <td>3 hours</td>
+                                        <td>Room B-205</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Chemistry</td>
+                                        <td>Dec 22, 2025</td>
+                                        <td>09:00 AM</td>
+                                        <td>3 hours</td>
+                                        <td>Room A-103</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>English</td>
+                                        <td>Dec 25, 2025</td>
+                                        <td>02:00 PM</td>
+                                        <td>2.5 hours</td>
+                                        <td>Room C-301</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Computer Science</td>
+                                        <td>Dec 28, 2025</td>
+                                        <td>09:00 AM</td>
+                                        <td>3 hours</td>
+                                        <td>Lab-A</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notices Section -->
+            <section id="notices" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullhorn"></i> Notice Board</h2>
+                    <p>Important announcements and updates</p>
+                </div>
+
+                <div class="notices-container">
+                    <div class="notice-card urgent">
+                        <div class="notice-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Urgent: Exam Hall Change</h3>
+                            <span class="notice-date">Dec 10, 2025</span>
+                        </div>
+                        <div class="notice-content">
+                            <p>Mathematics exam on Dec 15, 2025, has been moved from Room A-101 to Room A-102 due to maintenance work. Please note the change and arrive 15 minutes early.</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card important">
+                        <div class="notice-header">
+                            <h3><i class="fas fa-info-circle"></i> Exam Guidelines</h3>
+                            <span class="notice-date">Dec 8, 2025</span>
+                        </div>
+                        <div class="notice-content">
+                            <p>Please bring your student ID card, admit card, and necessary stationery. Electronic devices are strictly prohibited. Arrive at least 30 minutes before the exam.</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card general">
+                        <div class="notice-header">
+                            <h3><i class="fas fa-calendar"></i> Winter Break Schedule</h3>
+                            <span class="notice-date">Dec 5, 2025</span>
+                        </div>
+                        <div class="notice-content">
+                            <p>The college will be closed for winter break from December 30, 2025, to January 3, 2026. Results will be published on January 15, 2026.</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card general">
+                        <div class="notice-header">
+                            <h3><i class="fas fa-book"></i> Library Extended Hours</h3>
+                            <span class="notice-date">Dec 3, 2025</span>
+                        </div>
+                        <div class="notice-content">
+                            <p>During exam period, the library will be open from 6:00 AM to 11:00 PM. Additional study spaces have been arranged in the auditorium.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> Practice Quiz</h2>
+                    <p>Test your knowledge with practice questions</p>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="card" id="quizCard">
+                        <div class="card-content">
+                            <div id="quizStart" class="quiz-start">
+                                <h3>Mathematics Practice Quiz</h3>
+                                <p>Test your mathematics knowledge with 5 multiple choice questions.</p>
+                                <div class="quiz-info">
+                                    <div class="quiz-info-item">
+                                        <i class="fas fa-question"></i>
+                                        <span>5 Questions</span>
+                                    </div>
+                                    <div class="quiz-info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>10 Minutes</span>
+                                    </div>
+                                    <div class="quiz-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Multiple Choice</span>
+                                    </div>
+                                </div>
+                                <button id="startQuizBtn" class="btn-primary">
+                                    <i class="fas fa-play"></i>
+                                    Start Quiz
+                                </button>
+                            </div>
+
+                            <div id="quizContent" class="quiz-content hidden">
+                                <div class="quiz-header">
+                                    <div class="quiz-progress">
+                                        <span id="questionCounter">Question 1 of 5</span>
+                                        <div class="progress-bar">
+                                            <div id="progressFill" class="progress-fill"></div>
+                                        </div>
+                                    </div>
+                                    <div class="quiz-timer">
+                                        <i class="fas fa-clock"></i>
+                                        <span id="timer">10:00</span>
+                                    </div>
+                                </div>
+
+                                <div class="question-container">
+                                    <h3 id="questionText">Question will appear here</h3>
+                                    <div id="optionsContainer" class="options-container">
+                                        <!-- Options will be dynamically generated -->
+                                    </div>
+                                </div>
+
+                                <div class="quiz-navigation">
+                                    <button id="nextBtn" class="btn-primary" disabled>
+                                        Next Question <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="quizResults" class="quiz-results hidden">
+                                <div class="results-header">
+                                    <h3><i class="fas fa-trophy"></i> Quiz Completed!</h3>
+                                </div>
+                                <div class="results-content">
+                                    <div class="score-display">
+                                        <div class="score-circle">
+                                            <span id="scoreText">0%</span>
+                                        </div>
+                                        <p>Your Score: <span id="scoreDetails">0 out of 5</span></p>
+                                    </div>
+                                    <div class="results-details" id="resultsDetails">
+                                        <!-- Results will be shown here -->
+                                    </div>
+                                </div>
+                                <button id="retakeQuizBtn" class="btn-primary">
+                                    <i class="fas fa-redo"></i>
+                                    Take Quiz Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
